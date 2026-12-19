@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MIT
+pragma solidity 0.8.24;
+
+// Copy this file to test/<ShortFindingName>.t.sol and replace every TODO.
+// Run: MAINNET_RPC_URL=<url> forge test --match-contract <ContractName> -vvvv
+
+import {PoCBase} from "poc-kit/PoCBase.sol";
+
+// TODO: declare only the interface functions the PoC actually calls.
+interface ITarget {
+    function deposit(uint256 amount) external;
+}
+
+/// @title <One-line title of the finding>
+/// @notice Program: <program name and URL>
+///         Target:  <contract name, deployed address, commit>
+///         Impact:  <e.g. theft of user funds, permanent freezing>
+/// @dev Root cause in one sentence: <what the code does wrong>.
+contract TODO_PoC is PoCBase {
+    // TODO: deployed addresses from the program's scope.
+    ITarget internal constant TARGET = ITarget(address(0));
+    address internal constant TOKEN = address(0);
+
+    // TODO: a block where the vulnerable code is live. Never use "latest".
+    uint256 internal constant FORK_BLOCK = 0;
+
+    function setUp() public {
+        forkOrSkip("MAINNET_RPC_URL", FORK_BLOCK);
+        vm.label(address(TARGET), "Target");
+
+        // TODO: give the attacker only what an unprivileged user could have.
+        fund(TOKEN, attacker, 1_000e18);
+    }
+
+    /// @notice The attack succeeds and the attacker profits.
+    function test_exploit() public {
+        snapshot(TOKEN, attacker);
+        snapshot(TOKEN, address(TARGET));
+
+        vm.startPrank(attacker);
+        // Step 1: TODO
+        // Step 2: TODO
+        // Step 3: TODO
+        vm.stopPrank();
+
+        logDelta("attacker", TOKEN, attacker);
+        logDelta("target", TOKEN, address(TARGET));
+
+        // TODO: state the impact as numbers.
+        assertGainAtLeast(TOKEN, attacker, 1);
+    }
+
+    /// @notice Optional but valuable: the same steps fail once the recommended fix is applied.
+    ///         Use vm.etch with patched bytecode, or deploy a patched copy locally.
+    function test_fix() public {
+        vm.skip(true); // TODO: remove when implemented
+    }
+}
